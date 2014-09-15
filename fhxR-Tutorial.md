@@ -6,7 +6,7 @@ I am going to assume that you, already have a [recent version of R](http://www.r
 
 If you are not familiar with R, hit Google with the search "R stat tutorial", or some variation there of. You will find a plethora of useful learning material and helpful people from a wide array of backgrounds.
 
-This tutorial describes the general capabilities for dealing with FHX fire history data in R. The code for this is found largely found in the "firehistory.R" file. I will show you how to read this code into your R session below. As you read this, I suggest you open a terminal and follow along.
+This tutorial describes the general capabilities for dealing with FHX fire history data in R. The code for this is found largely found in the "firehistory.R" file. You should download the [fhxR files from Github](https://github.com/ltrr-arizona-edu/fhxR/archive/master.zip) and unzip them. I will show you how to read this code into your R session below. As you read this, I suggest you open a terminal and follow along.
 
 ## General capabilities
 
