@@ -1,6 +1,3 @@
-fhxR tutorial
-=============
-
 This is a brief tutorial to get you started with the basic features of fhxR.
 
 I am going to assume that you, beloved reader, already have a recent version of [R](http://www.r-project.org) installed and are more-or-less familiar with what's what. Other than that, none of teh h4x0r skillz are required. If you are not familiar with R, hit Google with the search "R stat tutorial", so some variantion there of. You will find a plethora of useful learning material and helpful people from a wide array of backgrounds.
