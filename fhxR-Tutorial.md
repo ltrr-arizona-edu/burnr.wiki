@@ -49,11 +49,15 @@ Now that we have FHX fire history data in R we can put this information to use. 
 
     plot(d)
 
+![A basic plot of the d object.](http://i.imgur.com/sUJr1UG.png)
+
 This plot gives us a "new-age" interpretation of the classic fire history plot. Solid circles indicate "solid" starting and stopping dates (i.e. "pith-date", "bark-date"). Triangles indicate any kind of fire event. You will also notice that solid lines in a series are periods when the tree is sensitive to fire events. The dotted-line indicates periods when the tree is not sensitive to fire events. Previously, inner and outer years had been plotted for each of the series. Here, we simply let the dotted and solid line segments end. It is evident enough that this is the first or last year of the series. This gives us a little more plotting space to work with. If the distance to pith is estimated, it is shown as a faint, thin line leading to a solid circle (not shown here).
 
 We can draw vertical lines across recorded fire events to highlight clustered fire events.
 
     plot(d, vline = TRUE)
+
+![A basic plot of the d object with vlines.](http://i.imgur.com/LrO4Gl6.png)
 
 Each fire event is given a transparent gray strip. When multiple fire events occur in the same year or in relatively close succession, the gray strip becomes progressively darker with each event. You can change the alpha level of this line by passing `plot()` the `vlinealpha` argument. The default value is 0.05.
 
