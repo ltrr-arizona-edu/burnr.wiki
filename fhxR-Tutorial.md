@@ -43,7 +43,7 @@ It is important to keep in mind that there is a system to deal with duplicate or
 
 As I'm sure you've noticed by now, concatenation is also very slow, especially with larger datasets. This is because no attempt has been made to vectorize the function, or better yet, implement it in C. ...It really should be written in C.
 
-### Plotting
+### Basic plotting
 
 Now that we have FHX fire history data in R we can put this information to use. To plot we use the `plot()` command.
 
@@ -53,6 +53,8 @@ Now that we have FHX fire history data in R we can put this information to use. 
 
 This plot gives us a "new-age" interpretation of the classic fire history plot. Solid circles indicate "solid" starting and stopping dates (i.e. "pith-date", "bark-date"). Triangles indicate any kind of fire event. You will also notice that solid lines in a series are periods when the tree is sensitive to fire events. The dotted-line indicates periods when the tree is not sensitive to fire events. Previously, inner and outer years had been plotted for each of the series. Here, we simply let the dotted and solid line segments end. It is evident enough that this is the first or last year of the series. This gives us a little more plotting space to work with. If the distance to pith is estimated, it is shown as a faint, thin line leading to a solid circle (not shown here).
 
+#### Vertical lines on fire events
+
 We can draw vertical lines across recorded fire events to highlight clustered fire events.
 
     plot(d, vline = TRUE)
@@ -60,6 +62,20 @@ We can draw vertical lines across recorded fire events to highlight clustered fi
 ![A basic plot of the d object with vlines.](http://i.imgur.com/LrO4Gl6.png)
 
 Each fire event is given a transparent gray strip. When multiple fire events occur in the same year or in relatively close succession, the gray strip becomes progressively darker with each event. You can change the alpha level of this line by passing `plot()` the `vlinealpha` argument. The default value is 0.05.
+
+#### "I don't like the way `ggplot2` plots"
+
+This project uses `ggplot2` for all plotting. If you don't like the way things are plotted by default, or  you don't like the default color palette, that's okay. `ggplot2` plots are easy to modify if you have the plot object. For example, if we want to use `ggplot2`'s black and white theme, instead of the default grey theme:
+
+```
+p <- ggplot.fhx(d)
+p + theme_grey()
+```
+`ggplot.fhx()` is secretly called whenever we use `plot()` on a FHX object. Here we are using `ggplot.fhx()` but we're catching the output plot object in the `p` variable. We can then chain this plot object with other `ggplot2` functions to modify it. In this case, with `theme_grey()`. The result should be a rethemed plot output to your screen.
+
+![Rethemed plot of the d object.](http://i.imgur.com/WTrXlPk.png)
+
+Cool, huh? You can learn more about `ggplot2` themes [here](http://docs.ggplot2.org/dev/vignettes/themes.html).
 
 ## Help!
 
