@@ -77,6 +77,24 @@ p + theme_grey()
 
 Cool, huh? You can learn more about `ggplot2` themes [here](http://docs.ggplot2.org/dev/vignettes/themes.html).
 
+## How do I really get to my data?
+
+You've loaded your FHX data into R and an `fhx` object. But, you're wondering how you actually get to the *data*. Where are the data frames, vectors, and numbers?
+
+Check out `d`, the `fhx` object we've carried through this tutorial.
+
+```
+names(d)
+```
+
+This gives you a couple of names as output. These are more-or-less self-explanatory. Let's take a closer look at `rings`.
+
+```
+str(d$rings)
+```
+
+`str()` displays the basic structure of objects in R. It's telling us that `d$rings` is a `data.frame` with three columns. Again, I tried to make this self-explanatory, but this `data.frame` gives the type of observation recorded for each year and each series in the FHX data. Chances are good that this is what you are looking for.
+
 ## Help!
 
 ### What if I want to export these plots to certain specs?
