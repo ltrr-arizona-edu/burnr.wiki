@@ -69,9 +69,9 @@ This project uses `ggplot2` for all plotting. If you don't like the way things a
 
 ```
 p <- ggplot.fhx(d)
-p + theme_grey()
+p + theme_bw()
 ```
-`ggplot.fhx()` is secretly called whenever we use `plot()` on a `fhx` object. Here we are using `ggplot.fhx()` but we're catching the output plot object in the `p` variable. We can then chain this plot object with other `ggplot2` functions to modify it. In this case, with `theme_grey()`. The result should be a rethemed plot output to your screen.
+`ggplot.fhx()` is secretly called whenever we use `plot()` on a `fhx` object. Here we are using `ggplot.fhx()` but we're catching the output plot object in the `p` variable. We can then chain this plot object with other `ggplot2` functions to modify it. In this case, with `theme_bw()`. The result should be a rethemed plot output to your screen.
 
 ![Rethemed plot of the d object.](http://i.imgur.com/WTrXlPk.png)
 
