@@ -1,4 +1,6 @@
-Welcome to the fhxR wiki!
+# Welcome to the burnr wiki!
 
-* [fhxR tutorial](https://github.com/ltrr-arizona-edu/fhxR/wiki/fhxR-Tutorial)
+## Table of Contents
+* [burnr Cookbook](https://github.com/ltrr-arizona-edu/burnr/wiki/fhxR-Tutorial)
+* [Outdated fhxR tutorial](https://github.com/ltrr-arizona-edu/burnr/wiki/fhxR-Tutorial)
 
