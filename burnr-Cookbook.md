@@ -7,7 +7,7 @@ The official guide to cooking with burnr.
 
 <a name="recipetemplate"/>
 ## Simple Recipe Template
-Your name (<your@emailaddress.com>)
+_Your name (<your@emailaddress.com>)_
 
 Short description of what your recipe will do. Keep the language simple and approachable. Don't be pedantic.
 
