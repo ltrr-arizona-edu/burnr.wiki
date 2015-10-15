@@ -1,5 +1,7 @@
 # burnr Cookbook
 
+The official guide to cooking with burnr.
+
 ## Table of Contents
 * [Simple Recipe Template](#recipetemplate)
 
@@ -12,7 +14,11 @@ All recipes need two parts, regardless of whether you use full section-headings 
 
 ### Setup
 
-Describe all of the libraries you need to import, data you need to load, and functions you need to define as setup for the actual example in the recipe. Be explicit rather than implicit. People should be able to reproduce your result based on what you've written in the recipe. Present code blocks like this:
+Describe all of the libraries you need to import, data you need to load, and functions you need to define as setup for the actual example in the recipe. Keep it short and digestible.
+
+In general, all recipe code should be explicit rather than implicit. People should be able to reproduce your result based on what you've written in the recipe. Also, be sure your code is readable. This is paramount.
+
+Present code blocks like this:
 
     library('burnr')
     
