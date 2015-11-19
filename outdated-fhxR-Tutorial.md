@@ -1,6 +1,6 @@
 # UNDER CONSTRUCTION!
 
-We're in the process of pushing and refining some new features and a large redesign of the project's code. The tutorial is now outdated. Please be patient. We should have everything updated Summer 2015.
+We're in the process of pushing and refining some new features and a large redesign of the project's code. The tutorial is now outdated. Please be patient.
 
 # Simple tutorial
 
