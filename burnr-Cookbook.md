@@ -3,7 +3,26 @@
 The official guide to cooking with burnr.
 
 ## Table of Contents
-* [Simple Recipe Template](#recipetemplate)
+* [Make a data.frame with annual columns and columns for each series](#yearrowseriescolumn)
+* [Simple recipe template](#recipetemplate)
+
+<a name="yearrowseriescolumn"/>
+## Make a data.frame with annual columns and columns for each series
+
+Let's say that you want to use an fhx object to create a data.frame that has one row for each year and columns for each series. This is fairly simple with the `reshape2` package.
+
+```R
+library('reshape2')
+
+data(lgr2)
+
+d <- dcast(lgr2$rings, 'year ~ series', value.var = 'rec_type')
+```
+
+This loads the `reshape2` package and then loads the `lgr2` fhx object from `burnr`, which we can use as an example dataset. The last line "casts" the ring data in `lgr2` using the `year` column as rows, the `series` column as columns and then fills the body of the data.frame with values from `rec_type`.
+
+Note that when you're casting the data, you may be missing several years from your rows. You can see this in our this example by running `head(d)`: our first year skips from 1366 to 1411. This is because there are no observations recorded between these periods of time. In FHX2, and FHX2 files, this is recorded as "null years". We cut these null years out to save space and computation time. It usually does not affect people code, but it's still something to be aware of.
+
 
 <a name="recipetemplate"/>
 ## Simple Recipe Template
@@ -20,11 +39,12 @@ Describe all of the libraries you need to import, data you need to load, and fun
 In general, all recipe code should be explicit rather than implicit. People should be able to reproduce your result based on what you've written in the recipe. Also, be sure your code is readable. This is paramount.
 
 Present code blocks like this:
-
-    library('burnr')
+```R
+library('burnr')
     
-    thisIsAFunction()
-    look <- 'a_variable'
+thisIsAFunction()
+look <- 'a_variable'
+```
 
 You can show inline code `print('like this')`.
 
