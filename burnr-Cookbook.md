@@ -39,6 +39,7 @@ One dirty way to get around this is
 
 ```R
 library(plyr)
+
 year_range <- seq(min(lgr2$rings$year), max(lgr2$rings$year))
 filler <- data.frame(year = year_range,
                      series = rep('hackishSolution', length(year_range)),
