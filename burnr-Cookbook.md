@@ -23,14 +23,14 @@ This loads the `reshape2` package and then loads the `lgr2` fhx object from `bur
 
 Note that when you're casting the data, you may be missing several years from your rows. You can see this in our this example by running `head(d)` - our first year skips from 1366 to 1411:
 
-|  year     |    LGR54    |     LGR44 | LGR47| ... |
+|  year | LGR54 | LGR44 | LGR47| ... |
 | --- | --- | --- | --- | --- |
-| 1366 |   inner_year | NA | NA | ... |
-| 1411 |         NA | inner_year |  NA |  ... |
-| 1423 |   unknown_fi |   unknown_fs |  NA | |  ... |
+| 1366 | inner_year | NA | NA | ... |
+| 1411 | NA | inner_year |  NA | ... |
+| 1423 | unknown_fi | unknown_fs |  NA | ... |
 | 1424 | recorder_year | recorder_year |  NA |  ... |
 | 1425 | recorder_year | recorder_year |  NA |  ... |
-| ... | ... | ... |  ... |  ... |  ... |  ... |  ... |  ... |  ... |
+| ... | ... | ... | ... | ... | ... | ... |  ... | ... |  ... |
 
 
 This is because the series have no recorded observations between 1366 and 1411. In FHX2, and FHX2 files, this is recorded as "null years" but we cut these null years out to save space and computation time. This usually doesn't affect people's code, but it's still something to be aware of.
@@ -51,6 +51,15 @@ d <- dcast(rbind(lgr2$rings, filler),
 ```
 
 which should then fill in that null space.
+
+|  year | LGR54 | LGR44 | LGR47| ... |
+| --- | --- | --- | --- | --- |
+| 1366 | inner_year | NA | NA | ... |
+| 1367 | NA | NA |  NA | ... |
+| 1368 | NA | NA |  NA | ... |
+| 1369 | NA | NA |  NA | ... |
+| 1370 | NA | NA |  NA | ... |
+| ... | ... | ... | ... |  ... |  ... |  ... |  ... |  ... |  ... |
 
 <a name="recipetemplate"/>
 ## Simple Recipe Template
