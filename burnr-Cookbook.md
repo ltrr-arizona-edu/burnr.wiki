@@ -3,11 +3,11 @@
 The official guide to cooking with burnr.
 
 ## Table of Contents
-* [Make a data.frame with annual columns and columns for each series](#yearrowseriescolumn)
+* [Make a data.frame with annual rows and columns for each series](#yearrowseriescolumn)
 * [Simple recipe template](#recipetemplate)
 
 <a name="yearrowseriescolumn"/>
-## Make a data.frame with annual columns and columns for each series
+## Make a data.frame with annual rows and columns for each series
 
 Let's say that you want to use an fhx object to create a data.frame that has one row for each year and columns for each series. This is fairly simple with the `reshape2` package.
 
@@ -59,7 +59,8 @@ which should then fill in that null space.
 | 1368 | NA | NA |  NA | ... |
 | 1369 | NA | NA |  NA | ... |
 | 1370 | NA | NA |  NA | ... |
-| ... | ... | ... | ... |  ... |  ... |  ... |  ... |  ... |  ... |
+| ... | ... | ... | ... |  ... | ... | ... | ... | ... | ... |
+
 
 <a name="recipetemplate"/>
 ## Simple Recipe Template
