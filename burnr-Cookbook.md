@@ -21,8 +21,35 @@ d <- dcast(lgr2$rings, 'year ~ series', value.var = 'rec_type')
 
 This loads the `reshape2` package and then loads the `lgr2` fhx object from `burnr`, which we can use as an example dataset. The last line "casts" the ring data in `lgr2` using the `year` column as rows, the `series` column as columns and then fills the body of the data.frame with values from `rec_type`.
 
-Note that when you're casting the data, you may be missing several years from your rows. You can see this in our this example by running `head(d)`: our first year skips from 1366 to 1411. This is because there are no observations recorded between these periods of time. In FHX2, and FHX2 files, this is recorded as "null years". We cut these null years out to save space and computation time. It usually does not affect people code, but it's still something to be aware of.
+Note that when you're casting the data, you may be missing several years from your rows. You can see this in our this example by running `head(d)` - our first year skips from 1366 to 1411:
 
+|  year     |    LGR54    |     LGR44 | LGR47| ... |
+| --- | --- | --- | --- | --- |
+| 1366 |   inner_year | NA | NA | ... |
+| 1411 |         NA | inner_year |  NA |  ... |
+| 1423 |   unknown_fi |   unknown_fs |  NA | |  ... |
+| 1424 | recorder_year | recorder_year |  NA |  ... |
+| 1425 | recorder_year | recorder_year |  NA |  ... |
+| ... | ... | ... |  ... |  ... |  ... |  ... |  ... |  ... |  ... |
+
+
+This is because the series have no recorded observations between 1366 and 1411. In FHX2, and FHX2 files, this is recorded as "null years" but we cut these null years out to save space and computation time. This usually doesn't affect people's code, but it's still something to be aware of.
+
+One dirty way to get around this is
+
+```R
+library(plyr)
+year_range <- seq(min(lgr2$rings$year), max(lgr2$rings$year))
+filler <- data.frame(year = year_range,
+                     series = rep('hackishSolution', length(year_range)),
+                     rec_type = rep(NA, length(year_range)))
+
+d <- dcast(rbind(lgr2$rings, filler), 
+           'year ~ series', value.var = 'rec_type', 
+           subset = .(series != 'hackishSolution'))
+```
+
+which should then fill in that null space.
 
 <a name="recipetemplate"/>
 ## Simple Recipe Template
