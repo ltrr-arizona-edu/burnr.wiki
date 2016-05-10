@@ -38,7 +38,7 @@ This is because the series have no recorded observations between 1366 and 1411. 
 One dirty way to get around this is
 
 ```R
-library(plyr)
+library('plyr')
 
 year_range <- seq(min(lgr2$rings$year), max(lgr2$rings$year))
 filler <- data.frame(year = year_range,
