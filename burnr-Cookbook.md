@@ -16,7 +16,7 @@ library('reshape2')
 
 data(lgr2)
 
-d <- dcast(lgr2$rings, 'year ~ series', value.var = 'rec_type')
+d <- dcast(lgr2, 'year ~ series', value.var = 'rec_type')
 ```
 
 This loads the `reshape2` package and then loads the `lgr2` fhx object from `burnr`, which we can use as an example dataset. The last line "casts" the ring data in `lgr2` using the `year` column as rows, the `series` column as columns and then fills the body of the data.frame with values from `rec_type`.
@@ -40,12 +40,12 @@ One dirty way to get around this is
 ```R
 library('plyr')
 
-year_range <- seq(min(lgr2$rings$year), max(lgr2$rings$year))
+year_range <- seq(min(lgr2$year), max(lgr2$year))
 filler <- data.frame(year = year_range,
                      series = rep('hackishSolution', length(year_range)),
                      rec_type = rep(NA, length(year_range)))
 
-d <- dcast(rbind(lgr2$rings, filler), 
+d <- dcast(rbind(lgr2, filler), 
            'year ~ series', value.var = 'rec_type', 
            subset = .(series != 'hackishSolution'))
 ```
