@@ -3,7 +3,8 @@
 The official guide to cooking with burnr.
 
 ## Table of Contents
-* [Make a data.frame with annual rows and columns for each series](#yearrowseriescolumn)
+* [Make a data.frame with annual rows and columns for u series](#yearrowseriescolumn)
+* [Annotate a facet plot](#facetannotate)
 * [Simple recipe template](#recipetemplate)
 
 <a name="yearrowseriescolumn"/>
@@ -62,6 +63,47 @@ which should then fill in that null space.
 | 1370 | NA | NA |  NA | ... |
 | ... | ... | ... | ... |  ... | ... | ... | ... | ... | ... |
 
+<a name="facetannotate"/>
+## Annotate a facet plot
+
+This is a quick recipe describing how do add annotations to a facet plot. This example is especially helpful if you want different annotations in each facet.
+
+First, we load burnr, ggplot2, and some example fire history data.
+
+```R
+library(ggplot2)
+
+library(burnr)
+
+
+data(lgr2)
+
+data(lgr2_meta)
+```
+
+Now we use that data to create a facetted plot. Here we are doing one facet for each species in the data.
+
+```R
+p <- plot_demograph(lgr2, facet_group = lgr2_meta$SpeciesID, facet_id = lgr2_meta$TreeID)
+```
+
+This is nothing special. Now we need to make a new data frame that holds all of our annotation data.
+
+```R
+annotation_df <- data.frame(year = rep(1400, 4),
+                            facet_group = c('PIPO', 'PIST', 'POTR', 'PSME'), 
+                            label = c(rep('BACON!', 3), 'SPAM!'))
+```
+
+This is the information we need to plot an annotation over the year 1400, for each of the species facets. The label column is a little bit of extra information we need to plot text within these facets. You can see here that we are plotting 'BACON!' in the PIPO, PIST, and POTR facets. PSME, is going to get the text 'SPAM!'.
+
+Now we plug this information into a `geom_text` and add this layer to our existing plot.
+
+```R
+p + geom_text(data = annotation_df, aes(label = label), y = Inf, vjust = 1.5)
+```
+
+We give the function our annotation data and point its label aesthetic to our data frame's label column. `y = Inf` is here to tell ggplot2 that we want the text to plot in the upper edge of the plot. We use `vjust` as a slight vertical adjustment to keep the text from getting cut on the edge of the facet. Generally, with annotations we would use ggplot2's `annotate()`, but here we need to use the more primitive `geom_text()` for finer controls. I suspect this might change with future versions of ggplot2, so be sure to keep an eye out for that.
 
 <a name="recipetemplate"/>
 ## Simple Recipe Template
