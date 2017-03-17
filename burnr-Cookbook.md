@@ -64,6 +64,7 @@ which should then fill in that null space.
 | ... | ... | ... | ... |  ... | ... | ... | ... | ... | ... |
 
 <a name="facetannotate"/>
+
 ## Annotate a facet plot
 
 This is a quick recipe describing how do add annotations to a facet plot. This example is especially helpful if you want different annotations in each facet.
