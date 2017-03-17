@@ -107,6 +107,7 @@ p + geom_text(data = annotation_df, aes(label = label), y = Inf, vjust = 1.5)
 We give the function our annotation data and point its label aesthetic to our data frame's label column. `y = Inf` is here to tell ggplot2 that we want the text to plot in the upper edge of the plot. We use `vjust` as a slight vertical adjustment to keep the text from getting cut on the edge of the facet. Generally, with annotations we would use ggplot2's `annotate()`, but here we need to use the more primitive `geom_text()` for finer controls. I suspect this might change with future versions of ggplot2, so be sure to keep an eye out for that.
 
 <a name="recipetemplate"/>
+
 ## Simple Recipe Template
 _Your name (<your@emailaddress.com>)_
 
