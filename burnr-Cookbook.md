@@ -7,6 +7,7 @@ The official guide to cooking with burnr.
 * [Simple recipe template](#recipetemplate)
 
 <a name="yearrowseriescolumn"/>
+
 ## Make a data.frame with annual rows and columns for each series
 
 Let's say that you want to use an fhx object to create a data.frame that has one row for each year and columns for each series. This is fairly simple with the `reshape2` package.
