@@ -145,7 +145,7 @@ Make a dataframe for the composites, and combine it with the tree-level data.
 comp.meta <- data.frame(series = c('PMR.comp', 'PME.comp', 'PMW.comp'), site = c('PMR', 'PME', 'PMW'), type = 'Composite')
 `````
 
-Combine all of the fhx objects and the metadata tables. We add here the sort function to order the series in the fhx object. In this case, the preferred final look of the plot will trees sorted by their inner ring date. In the next step we'll flip the series order to place the composites on the bottom of each facet, so here we sort the series in the opposite manner.
+Combine all of the fhx objects and the metadata tables. We add here the sort function to order the series in the fhx object. In this case, the preferred final look of the plot will be trees sorted by their inner-ring date. In the next step we'll flip the series order to place the composites on the bottom of each facet, so here we sort the series in the opposite manner.
 
 `````R
 all.fhx <- sort(pmr, sort_by = "first_year", decreasing = TRUE) + 
@@ -156,7 +156,7 @@ all.fhx <- sort(pmr, sort_by = "first_year", decreasing = TRUE) +
 all.meta <- rbind(pmr.meta, pme.meta, pmw.meta, comp.meta)
 `````
 
-To ensure the composite stays at the bottom of the facet, the factor order needs to be reversed from the default.
+To ensure the composite stays at the bottom of the facet, the factor order needs to be reversed.
 
 `````R
 all.fhx$series <- factor(all.fhx$series, levels = rev(levels(all.fhx$series)))
