@@ -168,7 +168,7 @@ plot_demograph(all.fhx, facet_group = all.meta$site, facet_id = all.meta$series,
                         color_group = all.meta$type, color_id = all.meta$series,
                         ylabels = FALSE, event_size = c(2.5, 1, 1),
                         plot_legend = TRUE, yearlims = c(1600, 1995)) +
-  scale_color_manual(values=c('red', 'black')) +
+  scale_color_manual(values=c('black', 'red')) +
   theme(legend.position = 'top', 
         legend.direction="horizontal", legend.background=element_rect(fill='white'), 
         legend.box="horizontal")
