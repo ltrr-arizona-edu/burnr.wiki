@@ -6,11 +6,11 @@ This is intended as a supplement to the general guidelines here: https://r-pkgs.
 
 Here is the process in concrete steps. Expect this process to take longer than 30 minutes.
 
-### 1. Double check that NEWS.md, and README.md/README.Rmd are up to date with the latest improvements on `master`.
+### 1. Double check that `NEWS.md`, and `README.md`/`README.Rmd` are up to date with the latest improvements on `master`.
 
-Carefully read through README.md/README.rmd and NEWS.md. Be sure you're reading the latest versions on the `master` branch.
+Carefully read through `README.md`/`README.rmd` and `NEWS.md`. Be sure you're reading the latest versions on the `master` branch.
 
-Remember that change noted in NEWS.md should cite a relevant pull request (PR) or issue number, and call out people who helped with the fix. Prefer callouts and thanks using a link with a github name (e.g. `@brews`), otherwise use the individual's name. See https://r-pkgs.org/release.html#news for additional guidelines.
+Remember that change noted in `NEWS.md` should cite a relevant pull request (PR) or issue number, and call out people who helped with the fix. Prefer callouts and thanks using a link with a github name (e.g. `@brews`), otherwise use the individual's name. See https://r-pkgs.org/release.html#news for additional guidelines.
 
 ### 2. Double check recent runs of CI/CD tests.
 
@@ -43,7 +43,7 @@ Create a new local branch to prepare for the next release. From a terminal, run
 git checkout -b release_prep
 ```
 
-Update the versions in DESCRIPTION and NEWS.md with the version being released. Remember to remove any development suffix. For example if `v0.1.3.9000` is listed, remove the `.9000`.
+Bump the versions in `DESCRIPTION` and `NEWS.md` file with the version being released. Remember to remove any development suffix. For example if `v0.1.3.9000` is listed, remove the `.9000`.
 
 ```
 git add NEWS.md
