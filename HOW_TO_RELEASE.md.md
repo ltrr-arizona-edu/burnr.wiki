@@ -77,7 +77,7 @@ If the release was successfully submitted, check your email to immediately follo
 
 ### 6. Submission accepted to CRAN.
 
-Merge and push what work is done.
+Once CRAN confirms the package has been accepted via email, merge and push what work is done.
 
 ```
 rm CRAN-RELEASE
