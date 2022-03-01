@@ -59,7 +59,7 @@ and ensure there are no `ERROR`s, `WARNING`s, and you've tried to resolve as man
 
 Look through cran-comments.md. Be sure it is current. Remove any sections that are only relevant to past CRAN release submissions (a "Resubmission" section, for example). Ensure the "Test environments" correctly reflects the current testing environment (see CI/CD configuration). Again, be sure that any `NOTE`s from CI/CD tests and checks are noted here.
 
-If any changes have been made to cran-comments.md, from a terminal, run
+If any changes have been made to `cran-comments.md`, from a terminal, run
 ```
 git add cran-comments.md
 git commit -m "Update CRAN comments in prep for release"
@@ -88,7 +88,7 @@ git push origin master
 git push origin --tags
 ```
 
-Prepare for the next release by adding .9000 suffix to the Version field in the DESCRIPTION and create a new heading in NEWS.md and commit the changes.
+Prepare for the next release by adding .9000 suffix to the Version field in the `DESCRIPTION` and create a new heading in `NEWS.md` and commit the changes.
 ```
 git add DESCRIPTION
 git add NEWS.md
@@ -96,4 +96,4 @@ git commit -m 'Prepare for next release`
 git push origin master
 ```
 
-Now go to https://github.com/ltrr-arizona-edu/burnr/releases. Select the "Draft new release" button. Select the "tags" tab. Select the tag for the release just pushed to `master` (clicking on the ellipsis) and select "Create new release". Cut the heading for the release in NEWS.md and paste this into the 'Release title' section. Take the body of release changes in NEWS.md and paste this into the box to "Describe this release". Ensure everything is correctly formatted and then press the button to complete the Github release.
+Now go to https://github.com/ltrr-arizona-edu/burnr/releases. Select the "Draft new release" button. Select the "tags" tab. Select the tag for the release just pushed to `master` (clicking on the ellipsis) and select "Create new release". Cut the heading for the release in `NEWS.md` and paste this into the 'Release title' section. Take the body of release changes in NEWS.md and paste this into the box to "Describe this release". Ensure everything is correctly formatted and then press the button to complete the Github release.
